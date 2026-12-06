@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-neutral-900/70 backdrop-blur-xl border border-white/20 dark:border-white/10;
+  }
+  .card-premium {
+    @apply rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/60 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_20px_60px_rgb(0,0,0,0.12)] transition-all duration-300;
+  }
+  .btn-premium {
+    @apply rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 px-6 py-3 text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all;
+  }
+  .btn-gold {
+    @apply rounded-full bg-gradient-to-r from-[#D4AF37] to-[#f5d67b] text-black px-6 py-3 text-sm font-bold hover:brightness-105 active:scale-[0.98] transition-all;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Product-card crossfade: instant change, no blur, when reduced motion is on */
+@media (prefers-reduced-motion: reduce) {
+  .pcard-xfade {
+    transition-duration: 1ms !important;
+    filter: none !important;
+  }
+}

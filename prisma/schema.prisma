@@ -1,0 +1,154 @@
+// Neon Postgres — works locally and on Vercel (serverless-safe).
+// Every `contains` filter in the API uses mode: "insensitive" because
+// Postgres LIKE is case-sensitive.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String?
+  image     String?
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+  orders    Order[]
+  reviews   Review[]
+  cart      CartItem[]
+  wishlist  WishlistItem[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String
+  price       Int
+  mrp         Int
+  images      String   // JSON array string
+  category    String
+  brand       String   @default("ZEVNUE")
+  audience    String   @default("Unisex")
+  // Inventory source of truth. Availability status is always DERIVED from this
+  // column via lib/inventory.ts — there is deliberately no stored status field,
+  // so "0 units but IN_STOCK" is not representable.
+  stock       Int      @default(50)
+  sku         String?  @unique
+  // Admin-configurable: at or below this quantity the UI shows "Only X left".
+  lowStockThreshold Int @default(5)
+  rating      Float    @default(4.5)
+  numReviews  Int      @default(0)
+  tag         String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  reviews     Review[]
+  orderItems  OrderItem[]
+  cartItems   CartItem[]
+  wishlisted  WishlistItem[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int
+  comment   String?
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  userId            String?
+  total             Int
+  status            String      @default("PENDING")
+  paymentMethod     String      @default("COD")
+  paymentStatus     String      @default("PENDING")
+  // Set the first time a cancellation returns units to stock. Guards against
+  // restoring twice if an order is un-cancelled and then cancelled again.
+  stockRestoredAt   DateTime?
+  addressName       String?
+  addressPhone      String?
+  addressLine       String?
+  addressCity       String?
+  addressPin        String?
+  addressState      String?
+  // Optional precise GPS pin ("lat,lng") captured at checkout — lets the
+  // delivery person open an exact map location, not just the text.
+  addressGeo        String?
+  createdAt         DateTime    @default(now())
+  user              User?       @relation(fields: [userId], references: [id])
+  items             OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  name      String
+  price     Int
+  qty       Int
+  image     String?
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  qty       Int      @default(1)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model WishlistItem {
+  id        String  @id @default(cuid())
+  userId    String
+  productId String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+// Homepage + site settings editable from admin (hero photos etc.)
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// Discount coupons managed from admin (replaces hardcoded list)
+model Coupon {
+  code      String   @id
+  kind      String   @default("PERCENT") // PERCENT or FLAT
+  value     Int      @default(10)
+  minOrder  Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// One-time login codes emailed to users ("login with a code"):
+// only the bcrypt hash of the code is stored — never the code itself.
+model LoginCode {
+  id         String    @id @default(cuid())
+  email      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
