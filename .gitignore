@@ -29,3 +29,6 @@ next-env.d.ts
 # local uploads (Vercel Blob is used in production)
 public/uploads/*
 !public/uploads/.gitkeep
+
+.vercel
+.env*
