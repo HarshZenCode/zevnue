@@ -122,16 +122,16 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 text-black dark:text-white">
-      <div className="bg-neutral-950 text-white text-center text-[12px] py-1.5 px-4 font-medium tracking-wide">
-        ✨ FEST SALE — FLAT 50% OFF + Extra 20% with code ZEVNUE20 ✨
+      <div className="bg-neutral-950 text-white text-center text-[10px] sm:text-[11px] py-1.5 px-4 font-medium tracking-[0.12em]">
+        FLAT 50% OFF + EXTRA 20% WITH ZEVNUE20 &nbsp;·&nbsp; FREE SHIPPING OVER ₹499
       </div>
       <div className={`transition-colors duration-300 ${solid ? "bg-white/70 dark:bg-black/70 backdrop-blur-xl border-b border-black/10 dark:border-white/10 shadow-lg" : "bg-transparent border-b border-transparent"}`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-4 h-[88px] flex items-center gap-2 sm:gap-4">
         <button className="lg:hidden p-2 -ml-2" onClick={() => setMobileOpen(!mobileOpen)} aria-label="menu">
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-        <Link href="/" className="flex items-center shrink-0 min-w-0" aria-label="ZEVNUE home">
-          <img src="/logo-wordmark.jpg" alt="ZEVNUE" className="w-[148px] h-auto sm:w-auto sm:h-11 object-contain dark:mix-blend-screen" />
+        <Link href="/" className="flex items-center shrink-0 min-w-0 font-display text-2xl sm:text-[28px] font-black tracking-[0.16em]" aria-label="ZEVNUE home">
+          ZEVNUE
         </Link>
         <nav className="hidden lg:flex items-center gap-2 text-sm font-medium ml-6">
           <Link href="/" className="px-4 py-2 rounded-xl bg-[#6B6B6B] text-white font-bold">Home</Link>

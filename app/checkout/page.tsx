@@ -13,6 +13,7 @@ export default function CheckoutPage() {
   const { data: session } = useSession();
   const t = cartTotals(items, coupon, couponMeta);
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [address, setAddress] = useState({ name: "", phone: "", line: "", city: "", state: "", pin: "" });
   const [locating, setLocating] = useState(false);
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
@@ -81,11 +82,12 @@ export default function CheckoutPage() {
   };
 
   const placeOrder = async () => {
-    if (items.length === 0) return alert("Cart empty");
+    setFormError(null);
+    if (items.length === 0) return setFormError("Your cart is empty.");
     if (!address.name || !address.phone || !address.line || !address.city || !address.state || !address.pin)
-      return alert("Fill the full delivery address");
-    if (!/^[6-9]\d{9}$/.test(address.phone.replace(/\s/g, ""))) return alert("Enter a valid 10-digit mobile number");
-    if (!/^\d{6}$/.test(address.pin.replace(/\s/g, ""))) return alert("Enter a valid 6-digit pincode");
+      return setFormError("Please fill the full delivery address.");
+    if (!/^[6-9]\d{9}$/.test(address.phone.replace(/\s/g, ""))) return setFormError("Enter a valid 10-digit mobile number.");
+    if (!/^\d{6}$/.test(address.pin.replace(/\s/g, ""))) return setFormError("Enter a valid 6-digit pincode.");
     setLoading(true);
     try {
       // Totals are recomputed on the server from DB prices — nothing sent by
@@ -100,7 +102,7 @@ export default function CheckoutPage() {
           paymentMethod: "COD",
         }),
       }).then((x) => x.json());
-      if (r.error) return alert(r.error);
+      if (r.error) return setFormError(r.error);
       const id = r.id || "ZX" + Date.now();
       localStorage.setItem("zevnue-draft-address", JSON.stringify(address));
       localStorage.setItem(
@@ -110,7 +112,7 @@ export default function CheckoutPage() {
       clear();
       router.push(`/order-success/${id}?method=COD`);
     } catch {
-      alert("Could not place the order. Check your connection and try again.");
+      setFormError("Could not place the order. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -122,6 +124,7 @@ export default function CheckoutPage() {
         <h1 className="font-display text-3xl font-black">Checkout</h1>
         <div className="card-premium p-6 mt-6">
           <div className="font-bold mb-3">Delivery Address</div>
+          {formError && <div role="alert" className="mb-3 rounded-lg bg-red-50 text-red-600 px-3 py-2 text-xs font-semibold dark:bg-red-500/10 dark:text-red-300">{formError}</div>}
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <button
               type="button"

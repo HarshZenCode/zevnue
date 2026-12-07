@@ -126,7 +126,8 @@ export default function LoginForm({ googleEnabled }: { googleEnabled: boolean })
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <h1 className="font-display text-3xl font-black">Welcome back</h1>
+      <a href="/" className="font-display text-xl font-black tracking-[0.18em]">ZEVNUE</a>
+      <h1 className="font-display text-3xl font-black mt-6">Welcome back</h1>
       <p className="text-sm opacity-70 mt-1">Login to track orders & checkout faster.</p>
       <div className="card-premium p-6 mt-6 flex flex-col gap-3">
         {err && <div className="text-sm text-red-500 font-semibold">{err}</div>}

@@ -16,7 +16,8 @@ export default function RegisterForm({ googleEnabled, initialEmail = "" }: { goo
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <h1 className="font-display text-3xl font-black">Join ZEVNUE</h1>
+      <a href="/" className="font-display text-xl font-black tracking-[0.18em]">ZEVNUE</a>
+      <h1 className="font-display text-3xl font-black mt-6">Join ZEVNUE</h1>
       <p className="text-sm opacity-70 mt-1">Get 10% off your first order.</p>
       <div className="card-premium p-6 mt-6 flex flex-col gap-3">
         {err && <div className="text-sm text-red-500 font-semibold">{err}</div>}
