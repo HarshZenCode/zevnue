@@ -113,6 +113,9 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Auth pages get a clean, distraction-free screen — no store navigation.
+  if (pathname === "/login" || pathname === "/register") return null;
+
   // Transparent only over the black homepage hero; solid everywhere else
   // so white text stays readable on light pages.
   const solid = scrolled || mobileOpen || pathname !== "/";

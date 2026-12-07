@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 // Demo-only social buttons: no real accounts are linked from this portfolio copy.
 const INSTAGRAM_URL = "#";
@@ -24,6 +25,8 @@ function FacebookIcon({ size = 16 }: { size?: number }) {
 }
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/login" || pathname === "/register") return null;
   return (
     <footer className="mt-20 border-t border-white/10 bg-[#2E2E2E] text-white">
       <div className="max-w-7xl mx-auto px-4 py-10 md:py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 items-start">
