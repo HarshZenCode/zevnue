@@ -112,9 +112,9 @@ export default function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      // Fold away while scrolling down, reveal on any upward scroll.
+      // Fold away while scrolling down; return only at the very top.
       if (y > lastY.current && y > 140) setHidden(true);
-      else if (y < lastY.current) setHidden(false);
+      if (y <= 8) setHidden(false);
       lastY.current = y;
     };
     onScroll();
