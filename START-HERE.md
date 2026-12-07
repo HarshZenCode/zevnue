@@ -39,3 +39,12 @@ Push to GitHub, import the repo in Vercel, add `DATABASE_URL`, `NEXTAUTH_SECRET`
 ## Notes
 - `.env.local`, `node_modules` and `.next` are intentionally not in the shared archive — recreate them locally.
 - No payment gateway, no shipping vendor, no links to the original brand's social accounts.
+
+---
+
+## Live deployment
+
+- Site: https://zevnue.vercel.app
+- Repository: https://github.com/HarshZenCode/zevnue
+- Vercel project \zevnue\ (harshzencode) is connected to \main\ — every push auto-deploys.
+- Database: dedicated \zevnue\ database in Neon, separate from the live Zenixu database.

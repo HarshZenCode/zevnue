@@ -110,3 +110,12 @@ npm run lint             # eslint
 npm run db:push          # sync Prisma schema to the database
 npm run seed             # seed products + admin
 ```
+
+---
+
+## Live deployment
+
+- Site: https://zevnue.vercel.app
+- Repository: https://github.com/HarshZenCode/zevnue
+- Vercel project \zevnue\ (harshzencode) is connected to \main\ — every push auto-deploys.
+- Database: dedicated \zevnue\ database in Neon, separate from the live Zenixu database.
