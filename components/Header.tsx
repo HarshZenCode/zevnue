@@ -105,13 +105,27 @@ export default function Header() {
   const { data: session } = useSession();
   const isAdmin = (session?.user as any)?.role === "admin";
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Fold away while scrolling down, reveal on any upward scroll.
+      if (y > lastY.current && y > 140) setHidden(true);
+      else if (y < lastY.current) setHidden(false);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setHidden(false);
+    lastY.current = window.scrollY;
+  }, [pathname]);
 
   // Auth pages get a clean, distraction-free screen — no store navigation.
   if (pathname === "/login" || pathname === "/register") return null;
@@ -121,7 +135,10 @@ export default function Header() {
   const solid = scrolled || mobileOpen || pathname !== "/";
 
   return (
-    <header className="sticky top-0 z-40 text-black dark:text-white">
+    <header
+      className="sticky top-0 z-40 text-black dark:text-white transition-transform duration-300 ease-out"
+      style={{ transform: hidden && !mobileOpen ? "translateY(-100%)" : "translateY(0)" }}
+    >
       <div className="bg-neutral-950 text-white text-center text-[10px] sm:text-[11px] py-1.5 px-4 font-medium tracking-[0.12em]">
         FLAT 50% OFF + EXTRA 20% WITH ZEVNUE20 &nbsp;·&nbsp; FREE SHIPPING OVER ₹499
       </div>
